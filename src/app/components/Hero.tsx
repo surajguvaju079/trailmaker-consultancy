@@ -1,101 +1,23 @@
-"use client";
-
-import { useState, useEffect, useRef } from "react";
-
 export function Hero() {
-  const [counted, setCounted] = useState(false);
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  const counters = [
-    { id: "cnt-students", val: 2400, suf: "+" },
-    { id: "cnt-countries", val: 8, suf: "" },
-    { id: "cnt-rate", val: 96, suf: "%" },
-    { id: "s1", val: 11, suf: "+" },
-    { id: "s2", val: 60, suf: "+" },
-    { id: "s3", val: 850, suf: "+" },
-    { id: "s4", val: 14, suf: "" },
-  ];
-
-  useEffect(() => {
-    if (!heroRef.current) return;
-
-    const heroIO = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting && !counted) {
-            setCounted(true);
-            counters.forEach((c) => {
-              const el = document.getElementById(c.id);
-              if (el) {
-                const start = performance.now();
-                function tick(now) {
-                  const p = Math.min((now - start) / 1600, 1);
-                  const eased = 1 - Math.pow(1 - p, 3);
-                  el.textContent = Math.round(eased * c.val) + c.suf;
-                  if (p < 1) requestAnimationFrame(tick);
-                }
-                requestAnimationFrame(tick);
-              }
-            });
-          }
-        });
-      },
-      { threshold: 0.3 },
-    );
-    heroIO.observe(heroRef.current);
-    return () => heroIO.disconnect();
-  }, [counted]);
-
-  useEffect(() => {
-    if (counted) return;
-    const statsIO = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            counters.slice(3).forEach((c) => {
-              const el = document.getElementById(c.id);
-              if (el) {
-                const start = performance.now();
-                function tick(now) {
-                  const p = Math.min((now - start) / 1600, 1);
-                  const eased = 1 - Math.pow(1 - p, 3);
-                  el.textContent = Math.round(eased * c.val) + c.suf;
-                  if (p < 1) requestAnimationFrame(tick);
-                }
-                requestAnimationFrame(tick);
-              }
-            });
-            statsIO.disconnect();
-          }
-        });
-      },
-      { threshold: 0.3 },
-    );
-    const statsBar = document.querySelector(".stats-bar");
-    if (statsBar) statsIO.observe(statsBar);
-    return () => statsIO.disconnect();
-  }, []);
-
   return (
     <section className="hero" id="top">
       <div className="wrap hero-grid">
-        <div>
-          <span className="eyebrow on-dark">Study Abroad · Since 2014</span>
-          <h1>We map the trail<br />to your <em>global</em> future.</h1>
-          <p className="lead">
-            Trailmaker Consultancy turns which country, which university into
-            a clear, walkable path — from counseling and test prep to visa and
-            departure, guided every step by advisors who made this trip
-            before.
-          </p>
+        <div className="hero-copy">
+          <span className="eyebrow on-dark">From Nepal. To what’s next.</span>
+          <h1>Your ambition.<br />A world of<br /><em>possibilities.</em></h1>
+          <p className="lead">A global education begins with a clear plan. From your first question to your first day on campus, we help you find your way — with expert guidance at every step.</p>
           <div className="hero-actions">
-            <a href="#consultation" className="btn btn-gold">Book a free consultation</a>
-            <a href="#process" className="btn btn-outline">See how it works</a>
+            <a href="#consultation" className="btn btn-gold">Plan my future <span aria-hidden="true">↗</span></a>
+            <a href="#student-journey" className="hero-secondary">Explore your journey <span aria-hidden="true">→</span></a>
           </div>
+          <div className="hero-assurance"><span className="assurance-icon" aria-hidden="true">✓</span><span>Personal guidance. Honest advice. A trail made for you.</span></div>
         </div>
         <div className="hero-visual">
+          <div className="journey-card">
+            <div className="journey-card-top"><span>YOUR GLOBAL JOURNEY</span><span aria-hidden="true">↗</span></div>
+            <div className="journey-card-title">Big dreams.<br />Clear direction.</div>
           <svg
-            className="trail-svg"
+            className="trail-svg" role="img" aria-label="Your journey from counseling and test preparation to applications and your destination"
             viewBox="0 0 420 460"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -143,8 +65,12 @@ export function Hero() {
 
             </g>
           </svg>
+            <div className="journey-card-bottom"><span>BANEPA, NEPAL</span><span>THE WORLD AWAITS</span></div>
+          </div>
+          <div className="hero-floating-note"><span aria-hidden="true">✦</span><div>Your next chapter<small>Starts with one conversation.</small></div></div>
         </div>
       </div>
+      <div className="wrap hero-bottom"><span>COUNSELING · TEST PREPARATION · ADMISSIONS · VISA GUIDANCE</span><a href="#services">Discover the Trailmaker approach ↓</a></div>
     </section>
   );
 }
