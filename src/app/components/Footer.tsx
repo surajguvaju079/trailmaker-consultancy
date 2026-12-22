@@ -38,7 +38,7 @@ export function Footer() {
                 href="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3534.7990649166613!2d85.51683207458919!3d27.630739176226456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb0f88ec6e144b%3A0x1007d4906a6abf57!2sTrailmaker%20Edu%20Consultancy%20Banepa!5e0!3m2!1sen!2snp!4v1787830152478!5m2!1sen!2snp"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="YouTube"
+                aria-label="View our location on Google Maps"
               >
                 <svg viewBox="0 0 24 24" fill="none" strokeWidth={2}>
                   <rect x="2" y="6" width="20" height="12" rx="3" />
@@ -50,7 +50,7 @@ export function Footer() {
           <div className="foot-col">
             <h5>Explore</h5>
             <a href="#services">Services</a>
-            <a href="#process">Your trail</a>
+            <a href="#student-journey">Your trail</a>
             <a href="#destinations">Destinations</a>
             <a href="#why">Why us</a>
           </div>
@@ -88,7 +88,7 @@ export function Footer() {
           <span>
             © 2026 Trailmaker Consultancy. All rights reserved.
           </span>
-          <span>Designed to mark the trail, not just the destination.</span>
+          <span>Designed and developed by <strong className="footer-credit">vyomnix</strong></span>
         </div>
       </div>
     </footer>

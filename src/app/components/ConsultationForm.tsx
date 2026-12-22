@@ -96,7 +96,9 @@ export function ConsultationForm() {
     try {
 
 
-      console.log(`serviceId:${serviceId} templateId:${templateId} publicKey:${publicKey}`)
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error("Consultation email service is not configured");
+      }
       const emailjs = (await import("@emailjs/browser")).default;
       const payload = {
         from_name: form.fullName.trim(),
@@ -106,7 +108,6 @@ export function ConsultationForm() {
         study_level: form.studyLevel || "Not specified",
         message: form.message.trim(),
       }
-      console.log(`payload:${JSON.stringify(payload)}`)
       await emailjs.send(serviceId, templateId, payload, publicKey);
 
       setStatus("success");

@@ -1,181 +1,72 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const LINKS = [
   { href: "#top", label: "Home" },
   { href: "#services", label: "Services" },
   { href: "#destinations", label: "Destinations" },
-  { href: "#process", label: "Your Trail" },
+  { href: "#student-journey", label: "Your Trail" },
   { href: "#why", label: "Why Us" },
   { href: "#faq", label: "FAQ" },
 ];
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const lastScrollYRef = useRef(0);
-  const isNavbarHiddenRef = useRef(false);
-
-  const toggleMenu = () => setIsMenuOpen((v) => !v);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const closeMenu = () => setIsMenuOpen(false);
 
-  // Close on Escape
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeMenu();
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!isMenuOpen) {
+      if (dialog.open) dialog.close();
+      return;
+    }
+    const trigger = triggerRef.current;
+    dialog.showModal();
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 1101px)");
+    const onResize = () => { if (desktop.matches) setIsMenuOpen(false); };
+    desktop.addEventListener("change", onResize);
+    return () => {
+      document.documentElement.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", onResize);
+      if (dialog.open) dialog.close();
+      trigger?.focus({ preventScroll: true });
     };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, []);
-
-  // Body scroll lock
-  useEffect(() => {
-    document.documentElement.style.overflow = isMenuOpen ? "hidden" : "";
-  }, [isMenuOpen]);
-
-  // Scroll handler for hiding/showing navbar (not the logo bar)
-  useEffect(() => {
-    const handler = () => {
-      const currentScrollY = window.pageYOffset;
-
-      if (currentScrollY > lastScrollYRef.current && !isMenuOpen) {
-        // Scrolling down - hide navbar
-        isNavbarHiddenRef.current = true;
-      } else if (currentScrollY < lastScrollYRef.current && !isMenuOpen) {
-        // Scrolling up - show navbar
-        isNavbarHiddenRef.current = false;
-      }
-
-      lastScrollYRef.current = currentScrollY;
-    };
-
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
   }, [isMenuOpen]);
 
   return (
-    <header>
-      {/* Fixed logo bar - always visible, never hides on scroll */}
-      <div className="logo-bar" style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        background: "#fff",
-        padding: "10px 0",
-        borderBottom: "1px solid #e0e0e0",
-        zIndex: 1000,
-        transition: "padding 0.3s ease",
-        display: "flex",
-        alignItems: 'center',
-        justifyContent: 'center'
-
-
-      }}>
-        <img
-          src="/logo.jpeg"
-          alt="Trailmaker logo"
-          style={{
-            display: "block",
-            margin: "0 auto",
-            height: "50px",
-            objectFit: "contain",
-            width: "auto",
-          }}
-        />
-
-      </div>
-
-      <nav className="nav" style={{
-        marginTop: "70px",
-        transition: "margin-top 0.3s ease"
-      }}>
-        <a href="#top" className="brand" onClick={closeMenu}>
-
-          <img
-            src="/nav_logo.jpeg"
-            alt="Trailmaker icon"
-            className="nav-logo"
-            style={{
-              width: "40px",
-              height: "40px",
-              objectFit: "contain",
-
-              borderRadius: "44px"
-            }}
-          />
+    <header className="site-header">
+      <a className="skip-link" href="#top">Skip to content</a>
+      <div className="header-note"><span>YOUR NEXT CHAPTER STARTS HERE</span><a href="tel:+97711664371">Let’s talk · 011-664371 ↗</a></div>
+      <nav className="nav wrap" aria-label="Main navigation">
+        <a href="#top" className="brand" aria-label="Trailmaker Consultancy home">
+          <img src="/logo.jpeg" alt="Trailmaker Consultancy" width="190" height="56" className="header-logo" />
         </a>
-
-        <div className="navlinks" id="navlinks">
-
-          {LINKS.map((link) => (
-            <a key={link.href} href={link.href}>
-              {link.label}
-            </a>
-          ))}
+        <div className="navlinks">
+          {LINKS.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
         </div>
-
         <div className="navcta">
-          <a href="#consultation" className="btn btn-outline">
-            Contact
-          </a>
-          <a href="#consultation" className="btn btn-gold header-consultation">
-            Book Free Consultation
-          </a>
-          <button
-            className={`burger${isMenuOpen ? " active" : ""}`}
-            aria-label="Menu"
-            aria-expanded={isMenuOpen}
-            aria-controls="mobileMenu"
-            onClick={toggleMenu}
-          >
-            <span></span>
-            <span></span>
-            <span></span>
+          <a href="#consultation" className="btn btn-gold header-consultation">Let’s plan your future <span aria-hidden="true">↗</span></a>
+          <button ref={triggerRef} type="button" className="burger" aria-label="Open navigation menu" aria-expanded={isMenuOpen} aria-controls="mobileMenu" onClick={() => setIsMenuOpen(true)}>
+            <span /><span /><span />
           </button>
         </div>
       </nav>
-
-      <div
-        id="mobileMenu"
-        className={`mobile-menu${isMenuOpen ? " open" : ""}`}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Main navigation"
-        aria-hidden={!isMenuOpen}
-      >
-        {LINKS.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            className="mobile-menu-item"
-            onClick={closeMenu}
-          >
-            {link.label}
-          </a>
-        ))}
-
-        <span className="mobile-menu-divider" />
-
-        <div className="mobile-menu-cta">
-          <a
-            href="#consultation"
-            className="btn btn-outline btn-block"
-            onClick={closeMenu}
-          >
-            Contact
-          </a>
-          <a
-            href="#consultation"
-            className="btn btn-gold btn-block"
-            onClick={closeMenu}
-          >
-            Book Free Consultation
-          </a>
+      <dialog ref={dialogRef} id="mobileMenu" className="mobile-nav-dialog" aria-labelledby="menu-title" onCancel={closeMenu} onClose={closeMenu} onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}>
+        <div className="mobile-nav-panel">
+          <div className="mobile-nav-heading"><span id="menu-title">Explore your possibilities</span><button type="button" className="menu-close" aria-label="Close navigation menu" onClick={closeMenu} autoFocus>✕</button></div>
+          <nav aria-label="Mobile navigation">
+            {LINKS.map((link, index) => <a key={link.href} href={link.href} className="mobile-nav-link" onClick={closeMenu}><span className="menu-index">0{index + 1}</span>{link.label}<span className="menu-arrow" aria-hidden="true">↗</span></a>)}
+          </nav>
+          <div className="mobile-nav-footer"><p>A big future. A clear first step.</p><a href="#consultation" className="btn btn-gold btn-block" onClick={closeMenu}>Book a free consultation ↗</a><a href="tel:+97711664371">Call our Banepa team · 011-664371</a></div>
         </div>
-      </div>
+      </dialog>
     </header>
   );
 }

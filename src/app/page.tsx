@@ -1,10 +1,8 @@
-import Image from "next/image";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { MarqueeStrip } from "./components/MarqueeStrip";
 import { StatsBar } from "./components/StatsBar";
 import { Services } from "./components/Services";
-import { Process } from "./components/Process";
 import { Destinations } from "./components/Destinations";
 import { WhyUs } from "./components/WhyUs";
 import { Testimonials } from "./components/Testimonials";
